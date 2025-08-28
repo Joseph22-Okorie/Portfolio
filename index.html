@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joseph Okorie - Customer Service Representative Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        main {
+            margin-top: 80px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .section {
+            background: white;
+            margin: 2rem 0;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeInUp 1s ease;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #333;
+            text-align: center;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(45deg, #1e3c72, #2a5298);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .experience-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            border-radius: 2px;
+        }
+
+        .experience-item {
+            position: relative;
+            margin-bottom: 2rem;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-left: 1rem;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 1rem;
+            width: 12px;
+            height: 12px;
+            background: #1e3c72;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .achievement-card {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .achievement-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .testimonial-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        footer {
+            background: rgba(0,0,0,0.9);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #1e3c72;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Joseph Okorie</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Customer Service Excellence Professional</h1>
+                <p>Building sustainable customer relationships through exceptional service, strategic problem-solving, and results-driven communication</p>
+                <a href="#contact" class="cta-button">Let's Connect</a>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container">
+                <h2>About Me</h2>
+                <div class="about-content">
+                    <div class="profile-card">
+                        <div class="profile-image">🎯</div>
+                        <h3>Joseph Okorie</h3>
+                        <p>Customer Service Representative</p>
+                        <p>📍 Port Harcourt, Rivers State</p>
+                        <p>📧 okoriejoe2023@gmail.com</p>
+                        <p>📱 +234-806-459-4943</p>
+                    </div>
+                    <div>
+                        <p>Purpose-driven professional with excellent communication skills and a strong commitment to achieving goals and objectives. I bring a unique combination of customer service excellence, educational leadership, and estate management experience to deliver outstanding results.</p>
+                        
+                        <p>Currently excelling as a Customer Service Representative at Hugo, where I manage daily customer interactions through multiple channels, build sustainable relationships, and collaborate with cross-functional teams to resolve complex issues efficiently.</p>
+                        
+                        <p>My diverse background spanning customer service, education (NYSC), and estate management has equipped me with exceptional interpersonal communication skills, attention to detail, and the ability to adapt to various professional environments while maintaining high-quality service delivery.</p>
+                        
+                        <p><strong>Professional Mission:</strong> To leverage my diverse background and technical skills to contribute to organizations focused on proficiency, results, and exceptional customer experiences while continuously developing my expertise in customer relationship management.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section">
+            <div class="container">
+                <h2>Core Competencies</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">🤝</div>
+                        <h3>Customer Relationship Management</h3>
+                        <p>Building sustainable relationships with customers and prospective customers through multiple communication channels</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">💬</div>
+                        <h3>Communication Excellence</h3>
+                        <p>Excellent verbal and written communication skills across inbound/outbound chats, emails, and face-to-face interactions</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🔧</div>
+                        <h3>Problem-Solving</h3>
+                        <p>Strategic thinking and innovative approach to resolving customer issues and complex challenges efficiently</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">👥</div>
+                        <h3>Team Collaboration</h3>
+                        <p>Proven ability to work with diverse team members, helping achieve personal and team qualitative/quantitative targets</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">💻</div>
+                        <h3>Technical Proficiency</h3>
+                        <p>Microsoft Office 365 (Word, Excel, PowerPoint) - Intermediate Level, with eagerness to learn new tools</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">⏰</div>
+                        <h3>Time Management</h3>
+                        <p>Goal-oriented professional with strong focus on achieving objectives, meeting deadlines, and measurable outcomes</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="section">
+            <div class="container">
+                <h2>Professional Experience</h2>
+                <div class="experience-timeline">
+                    <div class="experience-item">
+                        <h3>Customer Service Representative</h3>
+                        <h4>Hugo | October 2023 - March 2025</h4>
+                        <ul>
+                            <li>Manage inbound and outbound customer chats and emails daily, maintaining high response quality and customer satisfaction</li>
+                            <li>Build sustainable relationships with customers and prospective customers through personalized service approach</li>
+                            <li>Help team members achieve personal and team qualitative/quantitative targets through collaborative support</li>
+                            <li>Attend training seminars frequently to improve knowledge and performance, staying current with industry best practices</li>
+                            <li>Collaborate with build teams to quickly resolve customer issues and bugs, ensuring seamless customer experience</li>
+                            <li>Complete courses to enhance knowledge and improve service delivery, demonstrating commitment to continuous improvement</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <h3>Educator/Teacher – NYSC</h3>
+                        <h4>Government Secondary School Nigerian Air Force Base | August 2021 – July 2022</h4>
+                        <ul>
+                            <li>Facilitated introductions and maintained cordial relationships between students and school authorities</li>
+                            <li>Monitored and organized mentoring classes for students interested in skills acquisition and empowerment</li>
+                            <li>Co-organized events such as sports competitions, quizzes, and debates to enhance student engagement</li>
+                            <li>Publicized all Government Secondary School Nigerian Air Force Base events and competitions</li>
+                            <li>Demonstrated leadership in educational environment while developing communication and organizational skills</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <h3>Industrial Trainee - Estate Management</h3>
+                        <h4>Ugo Ejim and Co, Estate Surveyors and Valuers | March 2018 - September 2018</h4>
+                        <ul>
+                            <li>Oversaw the management and repairs of properties under the company's extensive portfolio</li>
+                            <li>Attended and advised clients who wished to rent properties in the firm's portfolios</li>
+                            <li>Promoted the firm's business through marketing channels including social media platforms</li>
+                            <li>Addressed complaints from clients related to properties under the firm's portfolio with professionalism</li>
+                            <li>Drafted professional letters for rent and lease renewal, demonstrating attention to detail</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonial-section">
+            <div class="container">
+                <h2>What Sets Me Apart</h2>
+                <div class="testimonial-card">
+                    <p style="font-size: 1.2rem; font-style: italic;">"Joseph consistently demonstrates exceptional attention to detail and maintains high quality standards in repetitive tasks. His goal-oriented approach and strong focus on achieving measurable outcomes make him a valuable team member in any customer-focused organization."</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements" class="section">
+            <div class="container">
+                <h2>Achievements & Recognition</h2>
+                <div class="achievements-grid">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🏆</div>
+                        <h3>SUG Leadership Recognition Award</h3>
+                        <p><strong>University of Nigeria, Nsukka, Enugu State</strong></p>
+                        <p>Recognized for outstanding leadership qualities and contributions to student community development</p>
+                    </div>
+                    
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🎓</div>
+                        <h3>Bachelor of Science: Estate Management</h3>
+                        <p><strong>University of Nigeria, Nsukka, Enugu State | 2014 - 2019</strong></p>
+                        <p>Comprehensive education in property management, valuation, and client relationship management</p>
+                    </div>
+                    
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🌟</div>
+                        <h3>Continuous Professional Development</h3>
+                        <p><strong>Ongoing Training & Skill Enhancement</strong></p>
+                        <p>Regularly completing courses and attending seminars to enhance knowledge and improve service delivery</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container">
+                <h2>Let's Connect</h2>
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <h3>Additional Information</h3>
+                    <p><strong>Availability:</strong> Immediate availability to start and commit to project timelines</p>
+                    <p><strong>Language:</strong> Fluent in English</p>
+                    <p><strong>Interests:</strong> Traveling, Reading, Internet Surfing, Networking, Problem-solving and Critical Thinking</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="mailto:okoriejoe2023@gmail.com">📧</a>
+                <a href="tel:+2348064594943">📱</a>
+                <a href="#" onclick="alert('LinkedIn profile coming soon!')">💼</a>
+            </div>
+            <p>&copy; 2025 Joseph Okorie. All rights reserved.</p>
+            <p>Building Relationships | Delivering Excellence | Driving Results</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // In a real implementation, you would send this data to a server
+            alert(`Thank you ${data.name}! Your message has been received. I'll get back to you soon.`);
+            event.target.reset();
+        }
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.color = '#333';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.1)';
+                header.style.color = 'white';
+            }
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
